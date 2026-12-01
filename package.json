@@ -1,0 +1,17 @@
+{
+  "name": "barber-board-study",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free California barber exam study app by Hands in the Smoke.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "check": "node tools/check.mjs",
+    "test": "node tests/privacy-entry-tests.mjs",
+    "build": "node tools/build.mjs",
+    "build:vault": "node tools/build.mjs --with-vault"
+  },
+  "dependencies": { "jose": "6.2.17" },
+  "devDependencies": { "esbuild": "0.28.2", "wrangler": "4.156.0" }
+}

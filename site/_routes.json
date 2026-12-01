@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "include": [
+    "/vault",
+    "/vault/*",
+    "/_vault-auth/evaluate",
+    "/_vault-auth/keys"
+  ],
+  "exclude": []
+}

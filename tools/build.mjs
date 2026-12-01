@@ -1,0 +1,31 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const site=path.join(root,'site'),out=path.join(root,'build/barber-board');
+const withVault=process.argv.includes('--with-vault');
+assert(withVault||!fs.existsSync(path.join(out,'_worker.js')),'A private build exists here. Use a separate working copy for a public-only build.');
+fs.mkdirSync(out,{recursive:true});
+for(const name of fs.readdirSync(site))fs.cpSync(path.join(site,name),path.join(out,name),{recursive:true});
+if(withVault){
+ const privateDir=path.join(root,'private_config'),configFile=path.join(privateDir,'vault-build.json');
+ assert(fs.existsSync(configFile)&&fs.existsSync(path.join(privateDir,'vault-admins.mjs')),'Private build configuration required outside Git. See docs/DEVELOPMENT.md.');
+ const config=JSON.parse(fs.readFileSync(configFile));
+ const load=name=>fs.readFileSync(path.resolve(privateDir,config[name]));
+ const bank=load('bankFile');
+ assert.equal(crypto.createHash('sha256').update(bank).digest('hex'),'3c7bea3e1af101db3b0c05daa09dae5cd47fc36fa2b6b62b4485fa750d4ab95e');
+ assert.equal(bank.length,186947);assert.equal(JSON.parse(bank).length,466);
+ const access=JSON.parse(load('accessFile')),evaluation=JSON.parse(load('evaluationFile'));
+ assert(evaluation.signingKeyJwk?.d&&evaluation.publicKeyJwk&&!evaluation.publicKeyJwk.d,'Valid private signing configuration required');
+ const {build}=await import('esbuild');
+ const {shell:accessShell}=await import('../src/vault/ui.mjs');
+ const {shell:studyShell}=await import('../src/vault/study-view.mjs');
+ const pages={view:await studyShell('view'),access:await accessShell('access')};
+ const staticUi={name:'static-vault-ui',setup(ctx){ctx.onResolve({filter:/^\.\/ui\.mjs$/},()=>({path:'private-ui',namespace:'static-vault-ui'}));ctx.onLoad({filter:/.*/,namespace:'static-vault-ui'},()=>({loader:'js',contents:'const pages='+JSON.stringify(pages)+';export async function shell(page){if(!pages[page])throw Error("Unknown vault page");return pages[page];}'}));}};
+ const entry=`import {createInviteVaultWorker} from './src/vault/worker.mjs';const bytes=Uint8Array.from(atob(${JSON.stringify(bank.toString('base64'))}),c=>c.charCodeAt(0));export default createInviteVaultWorker({bankBytes:bytes,teamDomain:${JSON.stringify(access.teamDomain)},audience:${JSON.stringify(access.audience)},evaluation:${JSON.stringify(evaluation)}});`;
+ const license=fs.readFileSync(path.join(root,'src/vault/LICENSE-jose.md'),'utf8');
+ await build({stdin:{contents:entry,resolveDir:root,sourcefile:'private-vault-entry.mjs'},bundle:true,outfile:path.join(out,'_worker.js'),format:'esm',platform:'browser',target:'es2022',minify:true,sourcemap:false,legalComments:'inline',plugins:[staticUi],banner:{js:'/*! Server-only library license; never rendered.\n'+license.replaceAll('*/','* /')+'\n*/'}});
+}
+console.log(JSON.stringify({built:true,folder:'build/barber-board',includesPrivateWorker:withVault,productionDeployed:false,note:withVault?'Sensitive generated artifact: never commit. Production requires owner approval and checks.':'Public preview only. Do not deploy over the production vault.'}));
