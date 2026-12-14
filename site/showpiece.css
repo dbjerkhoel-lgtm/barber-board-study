@@ -30,3 +30,6 @@ main.shell:has(#home.active){max-width:none;padding:0 0 90px}#home{overflow:hidd
 @font-face{font-family:"Studio Display";src:url("/assets/anton-latin.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
 .brand b,#home .hero h1,#home .topic-overview h2,#home .topic-card strong,#home .home-more h2,#hitsDiscovery h2{font-family:"Studio Display",Impact,"Arial Narrow",sans-serif;font-weight:400}
 @media(max-width:760px){.foot{font-size:12px}}
+
+/* Keep the existing card layout; the native button covers its full surface. */
+.topic-card{cursor:pointer}.topic-card-action{position:absolute;inset:0;z-index:1;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:transparent;cursor:pointer;touch-action:manipulation}.topic-card-action:focus-visible{outline:3px solid #ffb875;outline-offset:-5px}

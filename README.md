@@ -57,7 +57,7 @@ The public build is written to `build/barber-board/`. It is a local public previ
 | `site/` | Public app, landing pages, artwork, fonts, metadata, sitemap, and hosting files |
 | `src/vault/` | Private server and view implementation, without private contents or credentials |
 | `tools/` | Local server, syntax checks, and build tooling |
-| `tests/` | Existing analytics privacy and study-entry regression tests |
+| `tests/` | Analytics privacy, study-entry, and Home topic-card navigation regression tests |
 | `private_config/` | Ignored local deployment inputs; never pushed |
 | `build/` | Ignored generated output; never pushed |
 
