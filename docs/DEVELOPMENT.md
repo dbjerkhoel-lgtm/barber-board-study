@@ -2,7 +2,7 @@
 
 `site/` is the maintained public source. The question library and study logic remain inline in `site/index.html`. Landing pages, styles, artwork, fonts, PWA files, and analytics/entry scripts are alongside it. GitHub setup copied these files without changing their bytes.
 
-Use `npm ci`, `npm run check`, `npm test`, and `npm run build`. Checks cover JavaScript syntax, public metadata, the four-entry sitemap, PWA assets, and the existing nine analytics/privacy and app-entry test groups. These are Node tests, not browser, mobile, installation, native-dialog, or complete study-mode checks. Substantive app changes also need the established full study-app regression suite and browser verification.
+Use `npm ci`, `npm run check`, `npm test`, and `npm run build`. Checks cover JavaScript syntax, public metadata, the four-entry sitemap, PWA assets, the nine analytics/privacy and app-entry test groups, and Home topic-card navigation. The card tests cover all six topics, topic/count agreement, ready-to-start setup, and protection for active quizzes and timed exams. These are Node tests, not browser, mobile, installation, native-dialog, or complete study-mode checks. Substantive app changes also need the established full study-app regression suite and browser verification.
 
 `npm run dev` serves public files on loopback port 8850 and refuses private routes. It does not start a Cloudflare session or change production.
 
