@@ -1,7 +1,7 @@
 {
   "name": "Barber Board — The Study Studio",
   "short_name": "Barber Board",
-  "description": "506 practice questions across six California barber board exam topic areas.",
+  "description": "506 practice questions in six study topics.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0b0b",
