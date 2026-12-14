@@ -13,7 +13,8 @@ test('All six cards use native full-surface buttons with accessible names',()=>{
  assert.equal(buttons.length,6);
  for(const [visual,topic] of cards){
   const button=buttons.find(b=>b[1]===topic)?.[0];assert(button,topic);
-  assert(button.includes('type="button"'));assert(button.includes('id="practice-topic-'+visual+'"'));assert(button.includes('aria-label="Practice '+topic+'"'));
+  const label=topic==='Business and State Rules'?'Shop Habits':topic;
+  assert(button.includes('type="button"'));assert(button.includes('id="practice-topic-'+visual+'"'));assert(button.includes('aria-label="Practice '+label+'"'));
  }
 });
 

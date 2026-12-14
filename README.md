@@ -6,7 +6,7 @@ A free California barber exam study app built by **Hands in the Smoke**. Student
 
 ## What it does
 
-- 506 practice questions across six topic areas, with 496 practice answers and 10 ungraded review-only items.
+- 506 practice questions in six study topics, with 496 practice answers and 10 ungraded review-only items.
 - Randomized 10-, 20-, 40-, and 95-question practice sessions, plus the full-bank challenge.
 - A 95-question, 120-minute timed mock exam with 85 scored and 10 unscored questions; answers stay hidden until submission.
 - Flashcards, searchable question browsing, bookmarks, and missed-question practice.
@@ -21,7 +21,9 @@ A free California barber exam study app built by **Hands in the Smoke**. Student
 | Haircutting and Styling | 83 |
 | Shaving and Facial Services | 92 |
 | Chemical Services | 83 |
-| Business and State Rules | 13 |
+| Shop Habits | 13 |
+
+These are the app’s study topics, not the official written exam sections. The Shop Habits display label retains its existing internal topic key so saved progress and topic links remain compatible.
 
 The separate Private Vault is protected by Cloudflare Access. Its server implementation is included here, but its contents, admin identities, signing keys, invite records, and account configuration are intentionally excluded.
 
