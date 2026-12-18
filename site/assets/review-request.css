@@ -1,0 +1,27 @@
+.results .review-request {
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid #d89c6955;
+  border-radius: 8px;
+  background: radial-gradient(ellipse at 100% 0%, #b75c291a, transparent 75%), #141b1c;
+  text-align: center;
+}
+.results .review-request p {
+  margin: 0 0 12px;
+  color: #e6dfd3;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.results .review-request .review-request__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 18px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .results .review-request .review-request__link { width: 100%; }
+}
